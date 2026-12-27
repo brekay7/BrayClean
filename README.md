@@ -11,7 +11,7 @@
 <p align="center">
   <img src="media/ekspor.webp" width="31%" alt="Kontrol resolusi, fps dan bitrate">
   &nbsp;
-  <img src="media/asli.webp" width="31%" alt="Informasi video dan pilihan berbagi file asli">
+  <img src="media/upscale.webp" width="31%" alt="Upscale 4K 60 fps dengan HEVC lewat CPU">
   &nbsp;
   <img src="media/status.webp" width="31%" alt="Empat preset untuk menguji kualitas Status">
 </p>
@@ -25,16 +25,27 @@
 | Mode | Kapan digunakan |
 | --- | --- |
 | **Asli** | Bagikan video tanpa konversi. Untuk MP4, kamu juga bisa menyimpan salinan asli. |
-| **Ekspor** | Atur resolusi, frame rate, dan bitrate. Pantau estimasi ukuran file atau bisukan audio sebelum menyimpan. |
+| **Ekspor → Manual** | Atur resolusi, frame rate, dan bitrate. Pantau estimasi ukuran file atau bisukan audio sebelum menyimpan. |
+| **Ekspor → Upscale 4K** | Perbesar video ke 4K 60 fps dengan HEVC pada target 25 Mbps. Mode ini menggunakan CPU, sehingga HP tidak perlu encoder HEVC 4K bawaan. |
 | **Uji Status** | Bandingkan empat preset AVC dan HEVC dengan sumber 1080p atau 4K 60 fps berasio 9∶16 atau 16∶9. |
 
 **Hasil ekspor** tersimpan di `Movies/BrayClean`. Ketuk ikon riwayat di kanan atas untuk memutar atau membagikan kembali enam hasil terakhir.
+
+## Upscale 4K dengan CPU
+
+Pilih video SDR, buka **Ekspor → Upscale 4K**, lalu ketuk **Ekspor 4K dengan CPU**. Coba klip 3–5 detik dulu. Proses ini bisa memakan waktu lama dan membuat HP panas. Biarkan aplikasi terbuka hingga ekspor selesai.
+
+- **Gambar** diperbesar dengan interpolasi bikubik ke 3840 × 2160 atau 2160 × 3840. Proporsi gambar dipertahankan. Jika rasio berbeda, tepi hitam mengisi ruang kosong.
+- **Gerakan** mengikuti sumber. Untuk video 30 fps, setiap frame diulang agar file berisi 60 fps. Upscale tidak memulihkan detail yang sudah hilang.
+- **Ukuran** sekitar 31 MB per 10 detik video sebelum audio. Bitrate aktual bisa berbeda dari target 25 Mbps.
+
+BrayClean memakai [Kvazaar 2.3.1](https://github.com/ultravideo/kvazaar/tree/v2.3.1) untuk encoding HEVC. Lisensi tersedia di menu **Upscale 4K**. HP tetap perlu bisa membaca video sumber dalam format YUV 8-bit.
 
 ## Kualitas video
 
 Pilih 1080p 60 fps untuk video sumber Full HD dengan gerakan cepat. Jika file terlalu besar, turunkan bitrate sambil memeriksa perkiraan ukuran. Ekspor mendukung video SDR dengan audio AAC atau tanpa suara.
 
-Mode **4K 120 fps** memerlukan video sumber yang sesuai dan encoder HEVC hardware yang mendukungnya. Pilih **Asli** jika perangkat tidak bisa melakukan encoding pada pengaturan tersebut.
+Mode manual **4K 120 fps** memerlukan video sumber yang sesuai dan encoder HEVC hardware yang mendukungnya. Pilih **Asli** jika perangkat tidak bisa melakukan encoding pada pengaturan tersebut.
 
 > WhatsApp bisa mengompres ulang video. Resolusi dan frame rate ekspor tidak menjamin kualitas yang sama setelah video menjadi Status.
 
